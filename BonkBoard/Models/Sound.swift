@@ -1,0 +1,70 @@
+import Foundation
+
+/// One button on the board.
+struct Sound: Identifiable, Codable, Equatable {
+    var id = UUID()
+    var name: String
+    /// Button colour as "#RRGGBB".
+    var colorHex: String
+    /// File name inside the Sounds folder.
+    var fileName: String
+    /// Length of the whole file, in seconds.
+    var duration: Double
+    var trimStart: Double = 0
+    /// nil plays to the end of the file.
+    var trimEnd: Double?
+    /// Where it came from, for sounds imported from the web.
+    var sourceURL: String?
+    /// The folder it is filed in; nil means it is only under All.
+    var folderID: UUID?
+
+    var effectiveEnd: Double { min(trimEnd ?? duration, duration) }
+    var effectiveStart: Double { max(0, min(trimStart, effectiveEnd)) }
+    var playLength: Double { max(0, effectiveEnd - effectiveStart) }
+    var isTrimmed: Bool { effectiveStart > 0.001 || effectiveEnd < duration - 0.001 }
+}
+
+struct Folder: Identifiable, Codable, Equatable, Hashable {
+    var id = UUID()
+    var name: String
+}
+
+struct Library: Codable, Equatable {
+    var version = 1
+    var sounds: [Sound] = []
+    var folders: [Folder] = []
+
+    init(sounds: [Sound] = [], folders: [Folder] = []) {
+        self.sounds = sounds
+        self.folders = folders
+    }
+
+    /// Libraries and backups written before folders existed have no `folders` key.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        sounds = try c.decodeIfPresent([Sound].self, forKey: .sounds) ?? []
+        folders = try c.decodeIfPresent([Folder].self, forKey: .folders) ?? []
+    }
+}
+
+enum Palette {
+    /// Arcade button colours, in the order new buttons cycle through them.
+    static let colors: [(name: String, hex: String)] = [
+        ("Red", "#FF2D2D"), ("Orange", "#FF8A00"), ("Yellow", "#FFD60A"), ("Green", "#2ECC40"),
+        ("Teal", "#00C2B8"), ("Blue", "#1E90FF"), ("Purple", "#9B4DFF"), ("Pink", "#FF4FA3"),
+        ("White", "#F2F2F2"), ("Black", "#2B2B2B"),
+    ]
+
+    static func next(after count: Int) -> String { colors[count % 8].hex }
+
+    /// "#RGB", "#RRGGBB" or "#RRGGBBAA" to "#RRGGBB"; nil if it isn't a colour.
+    static func normalize(_ hex: String?) -> String? {
+        guard var h = hex?.trimmingCharacters(in: .whitespaces).uppercased(), h.hasPrefix("#") else { return nil }
+        h.removeFirst()
+        guard h.allSatisfy({ $0.isHexDigit }) else { return nil }
+        if h.count == 3 { h = h.map { "\($0)\($0)" }.joined() }
+        if h.count == 8 { h = String(h.prefix(6)) }
+        return h.count == 6 ? "#" + h : nil
+    }
+}
