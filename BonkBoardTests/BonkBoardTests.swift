@@ -100,6 +100,16 @@ final class FolderTests: XCTestCase {
         XCTAssertTrue(store.sounds.allSatisfy { $0.folderID == nil })
     }
 
+    func testUnsafeFileNamesAreDroppedFromALibrary() throws {
+        func entry(_ file: String) -> String {
+            "{\"id\":\"\(UUID().uuidString)\",\"name\":\"x\",\"colorHex\":\"#FF0000\",\"fileName\":\"\(file)\",\"duration\":1,\"trimStart\":0}"
+        }
+        let names = ["good.m4a", "../library.json", "../../Library/Preferences/x.plist", "sub/dir.mp3", "..", "", "notes.txt", "ok.WAV"]
+        let json = "{\"version\":1,\"sounds\":[" + names.map(entry).joined(separator: ",") + "]}"
+        let library = try JSONDecoder().decode(Library.self, from: Data(json.utf8))
+        XCTAssertEqual(library.sounds.map(\.fileName), ["good.m4a", "ok.WAV"])
+    }
+
     func testLibraryWithoutFoldersStillLoads() throws {
         let old = ##"{"version":1,"sounds":[{"id":"7F1B0E0C-5A0B-4E57-9C0F-0C1B8E3D2A11","name":"x","colorHex":"#FF0000","fileName":"x.m4a","duration":2,"trimStart":0}]}"##
         let library = try JSONDecoder().decode(Library.self, from: Data(old.utf8))

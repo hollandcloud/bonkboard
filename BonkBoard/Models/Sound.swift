@@ -21,6 +21,19 @@ struct Sound: Identifiable, Codable, Equatable {
     var effectiveEnd: Double { min(trimEnd ?? duration, duration) }
     var effectiveStart: Double { max(0, min(trimStart, effectiveEnd)) }
     var playLength: Double { max(0, effectiveEnd - effectiveStart) }
+    /// True when `fileName` is a plain audio file name. A library or backup comes from a file
+    /// anyone can edit, and the name is joined onto the Sounds folder to copy and delete files,
+    /// so one like "../library.json" must never get that far.
+    var hasSafeFileName: Bool {
+        let name = fileName
+        guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\\"), !name.contains("\0"),
+              (name as NSString).lastPathComponent == name else { return false }
+        let ext = (name as NSString).pathExtension.lowercased()
+        return Sound.audioExtensions.contains(ext)
+    }
+
+    static let audioExtensions: Set<String> = ["m4a", "mp3", "wav", "aif", "aiff", "caf", "aac", "mp4"]
+
     var isTrimmed: Bool { effectiveStart > 0.001 || effectiveEnd < duration - 0.001 }
 }
 
@@ -43,7 +56,8 @@ struct Library: Codable, Equatable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
-        sounds = try c.decodeIfPresent([Sound].self, forKey: .sounds) ?? []
+        // Entries whose file name could point outside the Sounds folder are dropped on the way in.
+        sounds = (try c.decodeIfPresent([Sound].self, forKey: .sounds) ?? []).filter(\.hasSafeFileName)
         folders = try c.decodeIfPresent([Folder].self, forKey: .folders) ?? []
     }
 }

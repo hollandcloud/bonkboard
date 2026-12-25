@@ -24,7 +24,7 @@ enum Backup {
         NSFileCoordinator().coordinate(writingItemAt: dest, options: .forMerging, error: &coordError) { target in
             do {
                 try fm.createDirectory(at: target.appendingPathComponent("Sounds"), withIntermediateDirectories: true)
-                for sound in library.sounds {
+                for sound in library.sounds where sound.hasSafeFileName {
                     let to = target.appendingPathComponent("Sounds").appendingPathComponent(sound.fileName)
                     if !fm.fileExists(atPath: to.path) {
                         try fm.copyItem(at: root.appendingPathComponent("Sounds").appendingPathComponent(sound.fileName), to: to)
@@ -54,7 +54,7 @@ enum Backup {
         let library = try readLibrary(at: backup.appendingPathComponent("library.json"))
         let sounds = root.appendingPathComponent("Sounds", isDirectory: true)
         try fm.createDirectory(at: sounds, withIntermediateDirectories: true)
-        for sound in library.sounds {
+        for sound in library.sounds where sound.hasSafeFileName {
             let from = backup.appendingPathComponent("Sounds").appendingPathComponent(sound.fileName)
             let to = sounds.appendingPathComponent(sound.fileName)
             var failure: Error?

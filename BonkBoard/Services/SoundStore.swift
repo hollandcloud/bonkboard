@@ -4,7 +4,7 @@ import Foundation
 /// The library: library.json plus the audio files in Sounds/, both under one root folder.
 @MainActor
 final class SoundStore: ObservableObject {
-    static let audioExtensions: Set<String> = ["m4a", "mp3", "wav", "aif", "aiff", "caf", "aac", "mp4"]
+    static let audioExtensions = Sound.audioExtensions
 
     @Published private(set) var sounds: [Sound] = []
     @Published private(set) var folders: [Folder] = []
@@ -65,7 +65,7 @@ final class SoundStore: ObservableObject {
 
     func delete(_ sound: Sound) {
         sounds.removeAll { $0.id == sound.id }
-        try? FileManager.default.removeItem(at: url(for: sound))
+        if sound.hasSafeFileName { try? FileManager.default.removeItem(at: url(for: sound)) }
         save()
     }
 
@@ -80,7 +80,7 @@ final class SoundStore: ObservableObject {
 
     /// Replaces the whole library with what a backup holds. The backup's files must already be in Sounds/.
     func replaceAll(with library: Library) {
-        sounds = library.sounds
+        sounds = library.sounds.filter(\.hasSafeFileName)
         folders = library.folders
         save()
     }
@@ -139,7 +139,7 @@ final class SoundStore: ObservableObject {
     }
 
     func delete(_ soundIDs: Set<UUID>) {
-        for sound in sounds where soundIDs.contains(sound.id) { try? FileManager.default.removeItem(at: url(for: sound)) }
+        for sound in sounds where soundIDs.contains(sound.id) && sound.hasSafeFileName { try? FileManager.default.removeItem(at: url(for: sound)) }
         sounds.removeAll { soundIDs.contains($0.id) }
         save()
     }
