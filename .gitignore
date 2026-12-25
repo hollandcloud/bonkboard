@@ -1,0 +1,7 @@
+*.xcodeproj
+build/
+DerivedData/
+.DS_Store
+xcuserdata/
+BonkBoard/Info.plist
+__pycache__/

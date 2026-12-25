@@ -1,0 +1,12 @@
+# BonkBoard: agent instructions
+
+An iOS soundboard (SwiftUI, iOS 17+). `README.md` describes the app and its layout.
+
+- The Xcode project is generated: edit `project.yml`, then `make project`. Never edit or commit `BonkBoard.xcodeproj`.
+- `make test` runs the unit tests; `make ui-test SEED_AUDIO=<folder of short audio files>` seeds a simulator and runs the UI tests. Both default to an iPhone Duo simulator (`SIM=<udid>` to change).
+- UI tests share one seeded library and are not reset between tests: give each test its own buttons to move.
+- Sheets with Save, Cancel or Done in the navigation bar call `keepsNavigationBar()`; a sideways scroller is `.clipped()`. Both are for the iPhone Duo's cover display.
+- The MyInstants import parses the site's HTML in `MyInstantsParser`; its tests use trimmed copies of real pages in `BonkBoardTests/Fixtures`.
+- `make testflight BUILD_NUMBER=YYYYMMDD.NN` archives and uploads. The build number must go up on every upload.
+- The app collects no data. Anything that adds a network request or a permission must be reflected in `docs/privacy.html`.
+- `scripts/asc.py METHOD /v1/path [body.json]` calls the App Store Connect API. It needs `ASC_KEY_ID` and `ASC_ISSUER_ID` in the environment and the key at `~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8`. No key is in the repo.
