@@ -19,11 +19,11 @@ targets:
     info:
       path: BonkBoard/Info.plist
       properties:
-        CFBundleDisplayName: Bonk Board
+        CFBundleDisplayName: BonkBoard
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
-        NSMicrophoneUsageDescription: Bonk Board uses the microphone when you record a new sound for a button.
+        NSMicrophoneUsageDescription: BonkBoard uses the microphone when you record a new sound for a button.
         UILaunchScreen: {}
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true

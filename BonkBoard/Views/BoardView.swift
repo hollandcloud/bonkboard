@@ -50,7 +50,7 @@ struct BoardView: View {
                 }
             }
             .background(Color(white: 0.11).ignoresSafeArea())
-            .navigationTitle(editing && !selection.isEmpty ? "\(selection.count) Selected" : "Bonk Board")
+            .navigationTitle(editing && !selection.isEmpty ? "\(selection.count) Selected" : "BonkBoard")
             .inlineTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

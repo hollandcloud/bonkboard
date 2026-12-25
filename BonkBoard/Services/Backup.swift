@@ -2,7 +2,7 @@ import Foundation
 
 /// A backup is a plain folder: library.json plus Sounds/. It can sit anywhere, including iCloud Drive.
 enum Backup {
-    static let prefix = "Bonk Board Backup "
+    static let prefix = "BonkBoard Backup "
 
     struct Entry: Identifiable, Hashable {
         var id: URL { url }

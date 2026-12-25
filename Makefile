@@ -1,4 +1,4 @@
-# Bonk Board. `make` lists the targets.
+# BonkBoard. `make` lists the targets.
 SIM ?= $(shell xcrun simctl list devices available | grep -m1 'iPhone Duo' | sed -E 's/.*\(([-0-9A-F]{36})\).*/\1/')
 OUT ?= build
 BUNDLE = net.hollandcloud.bonkboard

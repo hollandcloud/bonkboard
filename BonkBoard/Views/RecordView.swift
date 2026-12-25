@@ -94,7 +94,7 @@ struct RecordView: View {
         case .idle: return "Tap the button to start. Up to \(Int(Recorder.maxLength)) seconds."
         case .recording: return "Recording. Tap to stop."
         case .recorded: return "Tap to listen. You can trim it after saving."
-        case .denied: return "Bonk Board isn’t allowed to use the microphone. Turn it on in Settings."
+        case .denied: return "BonkBoard isn’t allowed to use the microphone. Turn it on in Settings."
         case .failed: return "That didn’t record. Tap to try again."
         }
     }

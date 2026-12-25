@@ -1,4 +1,4 @@
-# Bonk Board
+# BonkBoard
 
 A small iOS soundboard: round arcade buttons, each playing an m4a, mp3 or wav file.
 
@@ -45,7 +45,7 @@ Written to the three sizes the Duo's simulator reports: 466 x 678 closed, 951 x 
 
 ## Privacy
 
-Bonk Board collects nothing and has no server. See [the privacy policy](https://hollandcloud.github.io/bonkboard/privacy.html).
+BonkBoard collects nothing and has no server. See [the privacy policy](https://hollandcloud.github.io/bonkboard/privacy.html).
 
 ## Licence
 

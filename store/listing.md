@@ -1,6 +1,6 @@
 # App Store listing (draft, 2026-12-25)
 
-**Name:** Bonk Board
+**Name:** BonkBoard
 **Subtitle (30 max):** Your own arcade soundboard
 **Category:** Entertainment (secondary: Music)
 **Price:** Free
@@ -10,7 +10,7 @@
 Big, bright arcade buttons for every sound you own. Record one, trim it, give it a colour, and bonk away.
 
 ## Description
-Bonk Board turns your own sounds into a wall of chunky arcade buttons.
+BonkBoard turns your own sounds into a wall of chunky arcade buttons.
 
 Add sounds
 - Record straight from the microphone

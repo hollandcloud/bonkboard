@@ -1,4 +1,4 @@
-# Bonk Board: agent instructions
+# BonkBoard: agent instructions
 
 An iOS soundboard (SwiftUI, iOS 17+). `README.md` describes the app and its layout.
 
