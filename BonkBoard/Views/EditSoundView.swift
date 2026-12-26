@@ -41,7 +41,7 @@ struct EditSoundView: View {
                 Section("Name") {
                     TextField("Name", text: $draft.name)
                 }
-                Section("Colour") {
+                Section("Color") {
                     ColorPalettePicker(selection: $draft.colorHex)
                 }
                 if !store.folders.isEmpty {

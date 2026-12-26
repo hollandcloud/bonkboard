@@ -7,11 +7,11 @@ Paste the block below as the reply in App Store Connect, and into App Review Inf
 Attached. Recorded on [DEVICE AND iOS VERSION], starting with launching the app. BonkBoard has no accounts, no paid content, and no way to post or share content with other users, so there are no such flows to show.
 
 2. PURPOSE AND AUDIENCE
-BonkBoard is a soundboard for iPhone and iPad. It turns short sounds into large, coloured buttons that play with one tap. It is for a general audience: people who want sound effects at hand for parties, games, classrooms, streams or fun. It solves the problem of finding and playing a short clip quickly, by keeping clips in one place, trimmed, named and sorted into folders.
+BonkBoard is a soundboard for iPhone and iPad. It turns short sounds into large, colored buttons that play with one tap. It is for a general audience: people who want sound effects at hand for parties, games, classrooms, streams or fun. It solves the problem of finding and playing a short clip quickly, by keeping clips in one place, trimmed, named and sorted into folders.
 
 3. SETUP AND MAIN FEATURES
 No login, setup or sample files are needed. The board is empty on first launch.
-- Record: tap + > Record a Sound, allow the microphone, tap the red button to start and again to stop, then Save. The editor opens so you can name, colour and trim the button.
+- Record: tap + > Record a Sound, allow the microphone, tap the red button to start and again to stop, then Save. The editor opens so you can name, color and trim the button.
 - Import a file: tap + > Import Files and pick an audio file.
 - Import from the web: tap + > Import from MyInstants. Popular sounds appear. Search, tap a button to preview it, tap Add, then Done.
 - Play: tap a button on the board. A ring counts down as it plays.
@@ -40,7 +40,7 @@ None. The app is free and has nothing to buy.
 Use a physical iPhone on the latest iOS, with the build that was submitted and an empty board. Start screen recording from Control Center, then:
 
 1. Launch BonkBoard from the Home Screen.
-2. Record a Sound: show the microphone prompt, record, save, then rename, recolour and trim it, and save.
+2. Record a Sound: show the microphone prompt, record, save, then rename, recolor and trim it, and save.
 3. Import Files: add one audio file.
 4. Import from MyInstants: search, preview one, add it, tap Done. Use a sound you have the rights to show.
 5. Play the buttons on the board.

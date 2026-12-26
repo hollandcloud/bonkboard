@@ -7,7 +7,7 @@
 **Age rating:** to be set from App Store Connect's questionnaire, answered with the MyInstants import in mind: it shows sounds uploaded by that site's users.
 
 ## Promotional text (170 max)
-Big, bright arcade buttons for every sound you own. Record one, trim it, give it a colour, and bonk away.
+Big, bright arcade buttons for every sound you own. Record one, trim it, give it a color, and bonk away.
 
 ## Description
 BonkBoard turns your own sounds into a wall of chunky arcade buttons.
@@ -18,11 +18,11 @@ Add sounds
 - Search myinstants.com and add sounds from it
 
 Make each button yours
-- Rename it and pick a colour
+- Rename it and pick a color
 - Trim the start and end on a waveform; the original file is never changed
 - A ring around the button counts down while it plays
 
-Stay organised
+Stay organized
 - Sort buttons into folders
 - Drag to rearrange, or select several and move them together
 
