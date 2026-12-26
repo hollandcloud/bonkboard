@@ -4,7 +4,7 @@
 **Subtitle (30 max):** Your own arcade soundboard
 **Category:** Entertainment (secondary: Music)
 **Price:** Free
-**Age rating:** 4+ as shipped without web import; see the note in the README on web import.
+**Age rating:** to be set from App Store Connect's questionnaire, answered with the MyInstants import in mind: it shows sounds uploaded by that site's users.
 
 ## Promotional text (170 max)
 Big, bright arcade buttons for every sound you own. Record one, trim it, give it a colour, and bonk away.
@@ -15,6 +15,7 @@ BonkBoard turns your own sounds into a wall of chunky arcade buttons.
 Add sounds
 - Record straight from the microphone
 - Import m4a, mp3 and wav files from Files
+- Search myinstants.com and add sounds from it
 
 Make each button yours
 - Rename it and pick a colour
@@ -37,7 +38,7 @@ soundboard,sound board,sound effects,buttons,arcade,meme,sfx,airhorn,recorder,tr
 First release.
 
 ## App Review notes
-The microphone is used only when the user taps Record a Sound. Backups are written to a folder the user picks in the Files picker; the app has no server and collects no data.
+See `app-review.md`.
 
 ## App privacy
 Data collection: none.
