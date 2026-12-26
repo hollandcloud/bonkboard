@@ -2,6 +2,7 @@
 
 An iOS soundboard (SwiftUI, iOS 17+). `README.md` describes the app and its layout.
 
+- Use American English in everything people read: app text, docs, store copy, App Review replies, emails, comments and commit messages (color, organize, license, catalog; December 25, 2026). No British spellings.
 - The Xcode project is generated: edit `project.yml`, then `make project`. Never edit or commit `BonkBoard.xcodeproj`.
 - `make test` runs the unit tests; `make ui-test SEED_AUDIO=<folder of short audio files>` seeds a simulator and runs the UI tests. Both default to an iPhone Duo simulator (`SIM=<udid>` to change).
 - UI tests share one seeded library and are not reset between tests: give each test its own buttons to move.

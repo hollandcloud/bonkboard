@@ -8,7 +8,7 @@ extension Color {
     }
 }
 
-/// A round arcade push button: dark base ring, coloured dome that sinks when pressed.
+/// A round arcade push button: dark base ring, colored dome that sinks when pressed.
 struct ArcadeButtonStyle: ButtonStyle {
     let color: Color
     var lit = false
@@ -115,7 +115,7 @@ struct ArcadeDome: View {
     }
 }
 
-/// The colour swatches used when editing a button.
+/// The color swatches used when editing a button.
 struct ColorPalettePicker: View {
     @Binding var selection: String
 
@@ -150,7 +150,7 @@ extension View {
     }
 
     /// For a sheet whose Save, Cancel or Done is in its navigation bar. From iOS 27 a bar can
-    /// minimise as the content scrolls, and on a short display (an iPhone Duo's cover) it does,
+    /// minimize as the content scrolls, and on a short display (an iPhone Duo's cover) it does,
     /// taking the sheet's way out with it. This keeps the bar in place.
     @ViewBuilder
     func keepsNavigationBar() -> some View {

@@ -4,7 +4,7 @@ import Foundation
 struct Sound: Identifiable, Codable, Equatable {
     var id = UUID()
     var name: String
-    /// Button colour as "#RRGGBB".
+    /// Button color as "#RRGGBB".
     var colorHex: String
     /// File name inside the Sounds folder.
     var fileName: String
@@ -63,7 +63,7 @@ struct Library: Codable, Equatable {
 }
 
 enum Palette {
-    /// Arcade button colours, in the order new buttons cycle through them.
+    /// Arcade button colors, in the order new buttons cycle through them.
     static let colors: [(name: String, hex: String)] = [
         ("Red", "#FF2D2D"), ("Orange", "#FF8A00"), ("Yellow", "#FFD60A"), ("Green", "#2ECC40"),
         ("Teal", "#00C2B8"), ("Blue", "#1E90FF"), ("Purple", "#9B4DFF"), ("Pink", "#FF4FA3"),
@@ -72,7 +72,7 @@ enum Palette {
 
     static func next(after count: Int) -> String { colors[count % 8].hex }
 
-    /// "#RGB", "#RRGGBB" or "#RRGGBBAA" to "#RRGGBB"; nil if it isn't a colour.
+    /// "#RGB", "#RRGGBB" or "#RRGGBBAA" to "#RRGGBB"; nil if it isn't a color.
     static func normalize(_ hex: String?) -> String? {
         guard var h = hex?.trimmingCharacters(in: .whitespaces).uppercased(), h.hasPrefix("#") else { return nil }
         h.removeFirst()
