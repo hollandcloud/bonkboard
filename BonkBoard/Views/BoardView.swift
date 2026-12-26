@@ -10,7 +10,6 @@ struct BoardView: View {
     @State private var editTarget: Sound?
     @State private var pendingEdit: Sound?
     @State private var showFiles = false
-    @State private var showMyInstants = false
     @State private var showRecord = false
     @State private var showBackup = false
     @State private var confirmDelete = false
@@ -67,7 +66,6 @@ struct BoardView: View {
                     Menu {
                         Button { player.stopAll(); showRecord = true } label: { Label("Record a Sound", systemImage: "mic") }
                         Button { showFiles = true } label: { Label("Import Files", systemImage: "folder") }
-                        Button { showMyInstants = true } label: { Label("Import from MyInstants", systemImage: "globe") }
                         Button { folderName = ""; folderPrompt = .new } label: { Label("New Folder", systemImage: "folder.badge.plus") }
                         Divider()
                         Button { showBackup = true } label: { Label("Backup & Restore", systemImage: "icloud.and.arrow.up") }
@@ -78,7 +76,6 @@ struct BoardView: View {
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio], allowsMultipleSelection: true) { result in
                 importFiles(result)
             }
-            .sheet(isPresented: $showMyInstants) { MyInstantsView(folderID: folderID) }
             .sheet(isPresented: $showBackup) { BackupView() }
             .sheet(isPresented: $showRecord, onDismiss: {
                 // A fresh recording nearly always wants trimming: open it in the editor.
@@ -292,11 +289,10 @@ struct BoardView: View {
         VStack(spacing: 18) {
             ArcadeDome(color: Color(hex: Palette.colors[0].hex)).frame(width: 130, height: 130)
             Text("No sounds yet").font(.title2.bold()).foregroundStyle(.white)
-            Text("Record one, add m4a, mp3 or wav files, or pull buttons straight from MyInstants.")
+            Text("Record one, or add m4a, mp3 or wav files.")
                 .font(.callout).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center)
             Button("Record a Sound") { showRecord = true }.buttonStyle(.borderedProminent)
             Button("Import Files") { showFiles = true }.buttonStyle(.bordered)
-            Button("Import from MyInstants") { showMyInstants = true }.buttonStyle(.bordered)
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

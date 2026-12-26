@@ -45,12 +45,7 @@ targets:
   BonkBoardTests:
     type: bundle.unit-test
     platform: iOS
-    sources:
-      - path: BonkBoardTests
-        excludes: ["Fixtures/**"]
-      - path: BonkBoardTests/Fixtures
-        type: folder
-        buildPhase: resources
+    sources: [BonkBoardTests]
     dependencies:
       - target: BonkBoard
     settings:

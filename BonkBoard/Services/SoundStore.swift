@@ -37,7 +37,7 @@ final class SoundStore: ObservableObject {
 
     /// Copies an audio file into the library and adds a button for it.
     @discardableResult
-    func importFile(at source: URL, name: String? = nil, colorHex: String? = nil, sourceURL: String? = nil, folderID: UUID? = nil) throws -> Sound {
+    func importFile(at source: URL, name: String? = nil, colorHex: String? = nil, folderID: UUID? = nil) throws -> Sound {
         let ext = source.pathExtension.lowercased()
         guard Self.audioExtensions.contains(ext) else { throw ImportError.unsupported(ext) }
         let id = UUID()
@@ -50,7 +50,7 @@ final class SoundStore: ObservableObject {
         }
         let title = name ?? source.deletingPathExtension().lastPathComponent
         let sound = Sound(id: id, name: title, colorHex: Palette.normalize(colorHex) ?? Palette.next(after: sounds.count),
-                          fileName: fileName, duration: duration, sourceURL: sourceURL,
+                          fileName: fileName, duration: duration,
                           folderID: folders.contains { $0.id == folderID } ? folderID : nil)
         sounds.append(sound)
         save()
@@ -143,8 +143,6 @@ final class SoundStore: ObservableObject {
         sounds.removeAll { soundIDs.contains($0.id) }
         save()
     }
-
-    func contains(sourceURL: String) -> Bool { sounds.contains { $0.sourceURL == sourceURL } }
 
     static func duration(of url: URL) -> Double? {
         (try? AVAudioPlayer(contentsOf: url))?.duration

@@ -1,38 +1,6 @@
 import XCTest
 @testable import BonkBoard
 
-final class MyInstantsParserTests: XCTestCase {
-    private func fixture(_ name: String) throws -> String {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: "html", subdirectory: "Fixtures")
-            ?? Bundle(for: Self.self).url(forResource: name, withExtension: "html"))
-        return try String(contentsOf: url, encoding: .utf8)
-    }
-
-    func testListPage() throws {
-        let found = MyInstantsParser.parseList(html: try fixture("search"))
-        XCTAssertEqual(found.count, 4)
-        XCTAssertEqual(found[0].title, "DJ Airhorn")
-        XCTAssertEqual(found[0].audioURL.absoluteString, "https://www.myinstants.com/media/sounds/dj-airhorn-sound-effect-kingbeatz_1.mp3")
-        XCTAssertEqual(Palette.normalize(found[0].colorHex), "#FF0000")
-        XCTAssertEqual(found[0].pageURL?.absoluteString, "https://www.myinstants.com/en/instant/dj-airhorn/")
-    }
-
-    func testDetailPage() throws {
-        let page = URL(string: "https://www.myinstants.com/en/instant/dj-airhorn/")
-        let one = try XCTUnwrap(MyInstantsParser.parseDetail(html: try fixture("detail"), pageURL: page))
-        XCTAssertEqual(one.title, "DJ Airhorn")
-        XCTAssertEqual(one.audioURL.lastPathComponent, "dj-airhorn-sound-effect-kingbeatz_1.mp3")
-    }
-
-    func testLinkDetectionAndEntities() {
-        XCTAssertNotNil(MyInstantsParser.pageURL(from: "https://www.myinstants.com/en/instant/dj-airhorn/"))
-        XCTAssertNotNil(MyInstantsParser.pageURL(from: "myinstants.com/en/instant/dj-airhorn/"))
-        XCTAssertNil(MyInstantsParser.pageURL(from: "air horn"))
-        XCTAssertNil(MyInstantsParser.pageURL(from: "https://evil.example/myinstants.com/x"))
-        XCTAssertEqual(MyInstantsParser.decodeEntities("prank&#x27;d bark&amp;fart &#233;"), "prank'd bark&fart é")
-    }
-}
-
 final class SoundModelTests: XCTestCase {
     func testTrimMaths() {
         var s = Sound(name: "a", colorHex: "#FF0000", fileName: "a.m4a", duration: 4)
