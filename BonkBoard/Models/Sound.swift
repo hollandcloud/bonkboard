@@ -13,7 +13,7 @@ struct Sound: Identifiable, Codable, Equatable {
     var trimStart: Double = 0
     /// nil plays to the end of the file.
     var trimEnd: Double?
-    /// Where it came from, for sounds imported from the web.
+    /// Where it came from, for sounds that early test builds imported from the web. Kept so their libraries and backups still round-trip.
     var sourceURL: String?
     /// The folder it is filed in; nil means it is only under All.
     var folderID: UUID?
