@@ -28,6 +28,7 @@ Change `DEVELOPMENT_TEAM` in `project.yml` to your own team, then run on a devic
 - `BonkBoard/Services/`: `SoundStore` (library on disk), `AudioPlayerService`, `Waveform`, `Backup`.
 - `BonkBoard/Views/`: board, arcade button, editor, trim control, backup screen.
 - `BonkBoardTests/`: model and library tests.
+- `server/`: a Cloudflare Worker for searching MyInstants through its API. The app doesn't use it yet.
 
 ## iPhone Duo
 

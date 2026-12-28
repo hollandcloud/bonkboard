@@ -1,0 +1,9 @@
+{
+  "name": "bonkboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Off on purpose: request logs would hold people's searches. docs/privacy.html must match.
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "CATALOG", "class_name": "Catalog" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Catalog"] }]
+}
